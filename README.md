@@ -37,9 +37,15 @@ pip install pyodbc pandas python-dotenv
 db-bpc-email-updater/
 │
 ├── .env
-├── export_emails.py
-├── update_emails.py
+├── generate_csv.py
+├── updater.py
+├── check_adress.py
 ├── emails_clients.csv
+├── sql/
+│   ├── select.sql
+│   ├── get_email.sql
+│   ├── check.sql
+│   └── update.sql
 ├── requirements.txt
 └── README.md
 ```

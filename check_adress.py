@@ -1,5 +1,6 @@
 import csv
 import os
+from pathlib import Path
 
 import pyodbc
 from dotenv import load_dotenv
@@ -16,18 +17,9 @@ conn = pyodbc.connect(
 
 cursor = conn.cursor()
 
-# Get the customer's default address and current email
-check_sql = """
-SELECT
-    BPA.BPANUM_0,
-    BPA.BPAADD_0,
-    BPA.WEB_0
-FROM EXPLOIT.BPCUSTOMER BPC
-INNER JOIN EXPLOIT.BPADDRESS BPA
-    ON BPA.BPANUM_0 = BPC.BPCNUM_0
-   AND BPA.BPAADD_0 = BPC.BPAADD_0
-WHERE BPC.BPCNUM_0 = ?
-"""
+check_sql = (Path(__file__).resolve().parent / "sql" / "check.sql").read_text(
+    encoding="utf-8"
+)
 
 
 valid_count = 0

@@ -1,5 +1,6 @@
 import csv
 import os
+from pathlib import Path
 
 import pyodbc
 from dotenv import load_dotenv
@@ -16,29 +17,9 @@ conn = pyodbc.connect(
 
 cursor = conn.cursor()
 
-# Get current email from the customer's default address
-select_sql = """
-SELECT
-    BPA.BPAADD_0,
-    BPA.WEB_0
-FROM EXPLOIT.BPADDRESS BPA
-INNER JOIN EXPLOIT.BPCUSTOMER BPC
-    ON BPA.BPANUM_0 = BPC.BPCNUM_0
-   AND BPA.BPAADD_0 = BPC.BPAADD_0
-WHERE BPC.BPCNUM_0 = ?
-"""
-
-# Update email on the customer's default address
-update_sql = """
-UPDATE BPA
-SET BPA.WEB_0 = ?
-FROM EXPLOIT.BPADDRESS BPA
-INNER JOIN EXPLOIT.BPCUSTOMER BPC
-    ON BPA.BPANUM_0 = BPC.BPCNUM_0
-   AND BPA.BPAADD_0 = BPC.BPAADD_0
-WHERE BPC.BPCNUM_0 = ?
-  AND BPA.BPAADD_0 = BPC.BPAADD_0
-"""
+sql_dir = Path(__file__).resolve().parent / "sql"
+select_sql = (sql_dir / "get_email.sql").read_text(encoding="utf-8")
+update_sql = (sql_dir / "update.sql").read_text(encoding="utf-8")
 
 updated_count = 0
 skipped_count = 0
