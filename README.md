@@ -85,6 +85,7 @@ The export retrieves:
 - Email Address
 
 Only active customers from group `994024` are exported.
+Set `address_code` in `generate_csv.py` to `"1"` or `"2"` to export that address code, or to `""` to export all address codes.
 
 ### Run
 

@@ -16,12 +16,14 @@ connection = pyodbc.connect(
     f"PWD={os.getenv('PASSWORD')};"
 )
 
+address_code = "2"
+
 query = (Path(__file__).resolve().parent / "sql" / "select.sql").read_text(
     encoding="utf-8"
 )
 
 # Execute query and load into DataFrame
-df = pd.read_sql(query, connection)
+df = pd.read_sql(query, connection, params=[address_code, address_code])
 
 # Export to CSV
 output_file = "emails_clients.csv"
