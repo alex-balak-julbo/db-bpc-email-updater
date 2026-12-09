@@ -1,25 +1,19 @@
+import os
 import pyodbc
 from dotenv import load_dotenv
-import os
 
-# Load the .env
+# Charge le fichier .env
 load_dotenv()
 
-driver = os.getenv("DRIVER")
-server = os.getenv("SERVER")
-database = os.getenv("DATABASE")
+dsn = os.getenv("DSN")
 uid = os.getenv("UID")
 password = os.getenv("PASSWORD")
 
-connection_string = (
-    f"DRIVER={{{driver}}};"
-    f"SERVER={server};"
-    f"DATABASE={database};"
+conn = pyodbc.connect(
+    f"DSN={dsn};"
     f"UID={uid};"
     f"PWD={password};"
 )
-
-conn = pyodbc.connect(connection_string)
 
 cursor = conn.cursor()
 
@@ -31,6 +25,6 @@ FROM EXPLOIT.BPCUSTOMER
 """)
 
 for row in cursor.fetchall():
-    print(row)
+    print(f"{row.BPCNUM_0} - {row.BPCNAM_0}")
 
 conn.close()
