@@ -1,5 +1,7 @@
 env/
 .env
+.env_prod
+.env_test
 emails_clients.csv
 *.csv
 /*__pycache__/
