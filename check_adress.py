@@ -36,13 +36,14 @@ with open("emails_clients.csv", "r", encoding="utf-8-sig") as file:
 
     for row in reader:
 
-        if len(row) < 4:
+        if len(row) < 5:
             print(f"[INVALID CSV ROW] {row}")
             continue
 
         customer_number = row[0].strip()
+        address_code = row[3].strip()
 
-        cursor.execute(check_sql, customer_number)
+        cursor.execute(check_sql, customer_number, address_code)
 
         rows = cursor.fetchall()
 
@@ -50,7 +51,7 @@ with open("emails_clients.csv", "r", encoding="utf-8-sig") as file:
             print(
                 f"[NOT FOUND] "
                 f"Customer {customer_number} "
-                f"has no default address."
+                f"has no address {address_code}."
             )
 
             missing_count += 1
@@ -60,7 +61,7 @@ with open("emails_clients.csv", "r", encoding="utf-8-sig") as file:
             print(
                 f"[DUPLICATE] "
                 f"Customer {customer_number} "
-                f"returned {len(rows)} default addresses."
+                f"and address {address_code} returned {len(rows)} results."
             )
 
             for address in rows:

@@ -81,6 +81,7 @@ The export retrieves:
 - Customer Number
 - Member Number
 - Customer Name
+- Address Code
 - Email Address
 
 Only active customers from group `994024` are exported.
@@ -88,15 +89,15 @@ Only active customers from group `994024` are exported.
 ### Run
 
 ```bash
-python export_emails.py
+python generate_csv.py
 ```
 
 ### Generated CSV
 
 ```csv
-NUMERO_CLIENT;NUMERO_ADHERANT;NOM_CLIENT;EMAIL
-99104480;282;FIELMANN AG & CO. OBERHAUSEN OHG;ndl0282-buero@fielmann.com
-99104859;352;FIELMANN AG & CO. OHG;ndl0352-buero@fielmann.com
+NUMERO_CLIENT;NUMERO_ADHERANT;NOM_CLIENT;CODE_ADRESSE;EMAIL
+99104480;282;FIELMANN AG & CO. OBERHAUSEN OHG;MAIN;ndl0282-buero@fielmann.com
+99104859;352;FIELMANN AG & CO. OHG;MAIN;ndl0352-buero@fielmann.com
 ```
 
 ---
@@ -127,7 +128,7 @@ Save the file.
 ### Run
 
 ```bash
-python update_emails.py
+python updater.py
 ```
 
 ### Update Logic

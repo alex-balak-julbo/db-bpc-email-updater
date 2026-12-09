@@ -25,25 +25,30 @@ updated_count = 0
 skipped_count = 0
 not_found_count = 0
 
-with open("emails_clients.csv", "r", encoding="utf-8") as file:
+with open("emails_clients.csv", "r", encoding="utf-8-sig") as file:
 
-    reader = csv.reader(file)
+    reader = csv.reader(file, delimiter=";")
+    next(reader, None)
 
     for row in reader:
 
-        if len(row) < 4:
+        if len(row) < 5:
             print(f"Skipping invalid row: {row}")
             continue
 
         customer_number = row[0].strip()
-        new_email = row[3].strip()
+        address_code = row[3].strip()
+        new_email = row[4].strip()
 
         # Get current email
-        cursor.execute(select_sql, customer_number)
+        cursor.execute(select_sql, customer_number, address_code)
         result = cursor.fetchone()
 
         if result is None:
-            print(f"[NOT FOUND] Customer {customer_number}")
+            print(
+                f"[NOT FOUND] Customer {customer_number}, "
+                f"address {address_code}"
+            )
             not_found_count += 1
             continue
 
@@ -62,11 +67,12 @@ with open("emails_clients.csv", "r", encoding="utf-8") as file:
         cursor.execute(
             update_sql,
             new_email,
-            customer_number
+            customer_number,
+            address_code
         )
 
         print(
-            f"[UPDATED] Customer {customer_number} "
+            f"[UPDATED] Customer {customer_number}, address {address_code} "
             f"'{current_email}' -> '{new_email}'"
         )
 
