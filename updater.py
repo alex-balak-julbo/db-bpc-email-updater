@@ -16,9 +16,11 @@ conn = pyodbc.connect(
 
 cursor = conn.cursor()
 
-# Query current email
+# Get current email from the customer's default address
 select_sql = """
-SELECT BPA.WEB_0
+SELECT
+    BPA.BPAADD_0,
+    BPA.WEB_0
 FROM EXPLOIT.BPADDRESS BPA
 INNER JOIN EXPLOIT.BPCUSTOMER BPC
     ON BPA.BPANUM_0 = BPC.BPCNUM_0
@@ -26,7 +28,7 @@ INNER JOIN EXPLOIT.BPCUSTOMER BPC
 WHERE BPC.BPCNUM_0 = ?
 """
 
-# Update email
+# Update email on the customer's default address
 update_sql = """
 UPDATE BPA
 SET BPA.WEB_0 = ?
@@ -35,6 +37,7 @@ INNER JOIN EXPLOIT.BPCUSTOMER BPC
     ON BPA.BPANUM_0 = BPC.BPCNUM_0
    AND BPA.BPAADD_0 = BPC.BPAADD_0
 WHERE BPC.BPCNUM_0 = ?
+  AND BPA.BPAADD_0 = BPC.BPAADD_0
 """
 
 updated_count = 0
