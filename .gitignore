@@ -1,2 +1,3 @@
 env/
 .env
+emails_clients.csv
