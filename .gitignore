@@ -1,3 +1,5 @@
 env/
 .env
 emails_clients.csv
+/__pycache__
+__pycache__/

@@ -30,6 +30,7 @@ df.to_csv(
     output_file,
     sep=";",
     index=False,
+    header=True,
     encoding="utf-8-sig"
 )
 
